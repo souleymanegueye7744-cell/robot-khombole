@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot - Mairie de Khombole</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef5ef;color:#183b2a}
+header{background:#075b35;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0;font-size:27px}
+header p{margin-bottom:0}
+main{max-width:750px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:16px;box-shadow:0 4px 15px #0002;margin-bottom:18px}
+.robot{font-size:75px;text-align:center}
+h2{color:#08743e}
+button{background:#08743e;color:white;border:0;padding:13px 17px;border-radius:9px;font-size:16px;cursor:pointer;margin:5px}
+button:hover{background:#054d2a}
+input{width:100%;padding:14px;border:1px solid #aaa;border-radius:9px;font-size:16px;margin:10px 0}
+#reponse{background:#e9f5ec;padding:17px;border-radius:10px;min-height:65px;line-height:1.5}
+footer{text-align:center;padding:20px;color:#557}
+</style>
+</head>
+<body>
+<header>
+<h1>MAIRIE DE KHOMBOLE</h1>
+<p>Votre assistant virtuel municipal</p>
+</header>
+
+<main>
+<div class="card">
+<div class="robot">🤖</div>
+<h2 style="text-align:center">Bonjour ! Je suis le robot de Khombole.</h2>
+<p style="text-align:center">Posez-moi une question sur les services de la mairie.</p>
+</div>
+
+<div class="card">
+<h2>Posez votre question</h2>
+<input id="question" placeholder="Exemple : Quels sont les horaires ?">
+<button onclick="repondre()">Envoyer</button>
+<button onclick="ecouter()">🎤 Parler</button>
+<button onclick="parler()">🔊 Répéter</button>
+<div id="reponse">Je suis prêt à vous répondre !</div>
+</div>
+
+<div class="card">
+<h2>Questions rapides</h2>
+<button onclick="questionRapide('Bonjour')">Bonjour</button>
+<button onclick="questionRapide('Quels sont les horaires ?')">Horaires</button>
+<button onclick="questionRapide('Quels documents pour un acte de naissance ?')">Naissance</button>
+<button onclick="questionRapide('Où se trouve la mairie ?')">Adresse</button>
+<button onclick="questionRapide('Merci')">Merci</button>
+</div>
+</main>
+
+<footer>© Robot intelligent - Mairie de Khombole</footer>
+
+<script>
+let derniereReponse="";
+
+function questionRapide(q){
+document.getElementById("question").value=q;
+repondre();
+}
+
+function repondre(){
+let q=document.getElementById("question").value.toLowerCase();
+let r="Je n'ai pas encore cette information. Veuillez contacter directement la mairie de Khombole.";
+
+if(q.includes("bonjour") || q.includes("salut")){
+r="Bonjour et bienvenue ! Je suis votre assistant virtuel de la Mairie de Khombole.";
+}
+else if(q.includes("horaire") || q.includes("heure")){
+r="Pour connaître les horaires exacts des services, veuillez contacter la mairie de Khombole.";
+}
+else if(q.includes("naissance")){
+r="Pour une déclaration de naissance, renseignez-vous auprès du service d'état civil de la mairie afin de connaître les pièces nécessaires.";
+}
+else if(q.includes("mariage")){
+r="Pour préparer un mariage civil, adressez-vous au service d'état civil de la mairie.";
+}
+else if(q.includes("décès") || q.includes("deces")){
+r="Pour une déclaration de décès, veuillez vous adresser au service d'état civil de la mairie.";
+}
+else if(q.includes("adresse") || q.includes("où se trouve")){
+r="La mairie de Khombole se trouve dans la commune de Khombole. Contactez ses services pour obtenir des indications précises.";
+}
+else if(q.includes("maire")){
+r="Pour connaître les informations concernant le maire, veuillez consulter les services officiels de la mairie.";
+}
+else if(q.includes("merci")){
+r="Avec plaisir ! La Mairie de Khombole vous souhaite une excellente journée.";
+}
+
+derniereReponse=r;
+document.getElementById("reponse").innerText=r;
+parler();
+}
+
+function parler(){
+if(!derniereReponse)return;
+let voix=new SpeechSynthesisUtterance(derniereReponse);
+voix.lang="fr-FR";
+speechSynthesis.cancel();
+speechSynthesis.speak(voix);
+}
+
+function ecouter(){
+let Reconnaissance=window.SpeechRecognition || window.webkitSpeechRecognition;
+if(!Reconnaissance){
+alert("La reconnaissance vocale n'est pas disponible dans ce navigateur. Essayez Chrome.");
+return;
+}
+let micro=new Reconnaissance();
+micro.lang="fr-FR";
+micro.onresult=function(event){
+document.getElementById("question").value=event.results[0][0].transcript;
+repondre();
+};
+micro.onerror=function(){
+alert("Le microphone n'a pas fonctionné. Vérifiez son autorisation.");
+};
+micro.start();
+}
+</script>
+</body>
+</html>
