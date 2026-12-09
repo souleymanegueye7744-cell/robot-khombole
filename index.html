@@ -4,125 +4,522 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Robot - Mairie de Khombole</title>
+<title>Khombole | Notre commune, notre avenir</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef5ef;color:#183b2a}
-header{background:#075b35;color:white;text-align:center;padding:25px 12px}
-header h1{margin:0;font-size:27px}
-header p{margin-bottom:0}
-main{max-width:750px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:16px;box-shadow:0 4px 15px #0002;margin-bottom:18px}
-.robot{font-size:75px;text-align:center}
-h2{color:#08743e}
-button{background:#08743e;color:white;border:0;padding:13px 17px;border-radius:9px;font-size:16px;cursor:pointer;margin:5px}
-button:hover{background:#054d2a}
-input{width:100%;padding:14px;border:1px solid #aaa;border-radius:9px;font-size:16px;margin:10px 0}
-#reponse{background:#e9f5ec;padding:17px;border-radius:10px;min-height:65px;line-height:1.5}
-footer{text-align:center;padding:20px;color:#557}
+:root {
+  --vert:#075b3b;
+  --vert2:#0b8b58;
+  --or:#e9b949;
+  --clair:#f3f8f4;
+  --texte:#20352b;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:var(--texte);
+  background:var(--clair);
+}
+header{
+  background:var(--vert);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:var(--or)}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{
+  color:white;text-decoration:none;font-size:14px;
+  font-weight:bold;
+}
+nav a:hover{color:var(--or)}
+.hero{
+  min-height:510px;
+  padding:90px 7%;
+  color:white;
+  background:
+    linear-gradient(110deg,rgba(2,48,29,.95),rgba(4,103,62,.75)),
+    radial-gradient(circle at 80% 30%,#d6a83e 0,transparent 28%),
+    linear-gradient(135deg,#0b6743,#143b2d);
+  display:flex;align-items:center;
+}
+.hero-content{max-width:760px}
+.hero small{color:#f5d47b;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:clamp(38px,6vw,68px);margin:18px 0}
+.hero p{font-size:19px;line-height:1.7}
+.btn{
+  display:inline-block;
+  background:var(--or);
+  color:#183522;
+  padding:14px 22px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  margin:8px 6px 0 0;
+  border:0;cursor:pointer;
+}
+.btn:hover{transform:translateY(-2px);background:#ffd36c}
+.btn-outline{background:transparent;color:white;border:2px solid white}
+section{padding:65px 7%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title small{color:var(--vert2);font-weight:bold}
+.section-title h2{font-size:34px;color:var(--vert);margin:10px}
+.section-title p{color:#617168;line-height:1.6}
+.about-grid,.mayor-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px;align-items:center;
+}
+.about-art{
+  min-height:300px;border-radius:24px;
+  background:linear-gradient(140deg,#0b6844,#d9b65e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:110px;
+}
+.about-text{line-height:1.8}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin-top:28px;
+}
+.stat{
+  background:white;padding:20px;border-radius:15px;
+  text-align:center;box-shadow:0 5px 20px #153d2510;
+}
+.stat strong{display:block;font-size:27px;color:var(--vert)}
+.stat span{font-size:13px;color:#65766b}
+.cards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.card{
+  background:white;border-radius:18px;padding:25px;
+  box-shadow:0 7px 25px #163b2510;
+  border:1px solid #e5eee7;
+  transition:.2s;
+}
+.card:hover{transform:translateY(-5px)}
+.card .emoji{font-size:38px}
+.card h3{color:var(--vert)}
+.card p{line-height:1.7;color:#607067}
+.green-section{background:#e5f1e8}
+.mayor-box{
+  background:white;border-radius:20px;padding:30px;
+  box-shadow:0 7px 25px #163b2510;
+}
+.mayor-avatar{
+  min-height:270px;border-radius:20px;
+  background:linear-gradient(140deg,#075b3b,#c8a34f);
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:100px;
+}
+.mayor-box p{line-height:1.8}
+.projects{
+  background:linear-gradient(120deg,#063f2b,#08774c);
+  color:white;
+}
+.projects .section-title h2,.projects .section-title p{color:white}
+.projects .card{color:var(--texte)}
+.contact-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.contact-info p{line-height:1.9}
+.contact-info a{color:var(--vert);font-weight:bold}
+.chat{
+  max-width:750px;margin:auto;background:white;
+  padding:25px;border-radius:20px;
+  box-shadow:0 7px 25px #163b2510;
+}
+.chat input{
+  width:100%;padding:15px;border:1px solid #cbd9ce;
+  border-radius:10px;font-size:16px;margin:10px 0;
+}
+#answer{
+  background:#e9f5ec;padding:18px;border-radius:12px;
+  min-height:65px;line-height:1.6;margin-top:15px;
+}
+.chat button{margin:5px}
+footer{
+  background:#063d2a;color:white;text-align:center;
+  padding:30px 15px;line-height:1.8;
+}
+footer a{color:#f4d078}
+@media(max-width:750px){
+  header{justify-content:center}
+  nav{justify-content:center}
+  .about-grid,.mayor-grid,.contact-grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  section{padding:45px 5%}
+  .hero{padding:65px 6%}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>MAIRIE DE KHOMBOLE</h1>
-<p>Votre assistant virtuel municipal</p>
+  <div class="logo">KHOMBOLE<span> ✦</span></div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#commune">La commune</a>
+    <a href="#services">Services</a>
+    <a href="#maire">Le maire</a>
+    <a href="#projets">Développement</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<main>
-<div class="card">
-<div class="robot">🤖</div>
-<h2 style="text-align:center">Bonjour ! Je suis le robot de Khombole.</h2>
-<p style="text-align:center">Posez-moi une question sur les services de la mairie.</p>
+<!-- ACCUEIL -->
+<div class="hero" id="accueil">
+  <div class="hero-content">
+    <small>RÉGION DE THIÈS • SÉNÉGAL</small>
+    <h1>Bienvenue à Khombole</h1>
+    <p>
+      Une commune de tradition, de solidarité et d'ambition.
+      Ensemble, construisons un avenir meilleur pour les habitants
+      de Khombole.
+    </p>
+    <a class="btn" href="#commune">Découvrir Khombole</a>
+    <a class="btn btn-outline" href="#services">Nos services</a>
+  </div>
 </div>
 
-<div class="card">
-<h2>Posez votre question</h2>
-<input id="question" placeholder="Exemple : Quels sont les horaires ?">
-<button onclick="repondre()">Envoyer</button>
-<button onclick="ecouter()">🎤 Parler</button>
-<button onclick="parler()">🔊 Répéter</button>
-<div id="reponse">Je suis prêt à vous répondre !</div>
-</div>
+<!-- PRESENTATION -->
+<section id="commune">
+  <div class="section-title">
+    <small>NOTRE IDENTITÉ</small>
+    <h2>Découvrir notre commune</h2>
+    <p>Khombole, une commune au cœur de la région de Thiès.</p>
+  </div>
 
-<div class="card">
-<h2>Questions rapides</h2>
-<button onclick="questionRapide('Bonjour')">Bonjour</button>
-<button onclick="questionRapide('Quels sont les horaires ?')">Horaires</button>
-<button onclick="questionRapide('Quels documents pour un acte de naissance ?')">Naissance</button>
-<button onclick="questionRapide('Où se trouve la mairie ?')">Adresse</button>
-<button onclick="questionRapide('Merci')">Merci</button>
-</div>
-</main>
+  <div class="about-grid">
+    <div class="about-art">🏙️🌳</div>
+    <div class="about-text">
+      <h2>Khombole, une commune tournée vers l'avenir</h2>
+      <p>
+        Khombole est une commune du département de Thiès,
+        dans la région de Thiès, au Sénégal.
+        Elle est située sur un axe important de circulation
+        et possède une vie économique et communautaire dynamique.
+      </p>
+      <p>
+        Son développement repose sur la participation des citoyens,
+        l'éducation, la santé, l'amélioration du cadre de vie
+        et le renforcement des services municipaux.
+      </p>
+      <a class="btn" href="https://mairiedekhombole.sn/" target="_blank">
+        Site de la mairie
+      </a>
+    </div>
+  </div>
 
-<footer>© Robot intelligent - Mairie de Khombole</footer>
+  <div class="stats">
+    <div class="stat">
+      <strong>20 321</strong>
+      <span>Habitants (RGPH 2023)</span>
+    </div>
+    <div class="stat">
+      <strong>1925</strong>
+      <span>Année d'érection en commune</span>
+    </div>
+    <div class="stat">
+      <strong>Thiès</strong>
+      <span>Région du Sénégal</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="green-section" id="services">
+  <div class="section-title">
+    <small>AU SERVICE DES CITOYENS</small>
+    <h2>Nos services municipaux</h2>
+    <p>Les principaux domaines de service et d'action de la commune.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">📄</div>
+      <h3>État civil</h3>
+      <p>Informations sur les actes de naissance, de mariage et de décès.</p>
+      <a href="https://mairiedekhombole.sn/services" target="_blank">En savoir plus →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🏘️</div>
+      <h3>Foncier et urbanisme</h3>
+      <p>Informations sur la gestion domaniale et l'aménagement communal.</p>
+      <a href="https://mairiedekhombole.sn/services" target="_blank">En savoir plus →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🏥</div>
+      <h3>Santé</h3>
+      <p>La santé communautaire et l'amélioration du bien-être des habitants.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎓</div>
+      <h3>Éducation</h3>
+      <p>La promotion de l'éducation, de la formation et de la réussite des jeunes.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌱</div>
+      <h3>Environnement</h3>
+      <p>La propreté, l'assainissement et la protection du cadre de vie.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💧</div>
+      <h3>Hydraulique</h3>
+      <p>Les questions d'accès à l'eau et les initiatives hydrauliques locales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIRE -->
+<section id="maire">
+  <div class="section-title">
+    <small>GOUVERNANCE LOCALE</small>
+    <h2>Le maire et la municipalité</h2>
+    <p>Une équipe municipale au service de la commune.</p>
+  </div>
+
+  <div class="mayor-grid">
+    <div class="mayor-avatar">🏛️</div>
+    <div class="mayor-box">
+      <h2>Monsieur Magueye BOYE</h2>
+      <h3>Maire de la commune de Khombole</h3>
+      <p>
+        Le maire et le conseil municipal participent à la gestion
+        des affaires communales et à la mise en œuvre des actions
+        de développement local.
+      </p>
+      <p>
+        Le conseil municipal compte 46 conseillers selon la
+        présentation municipale.
+      </p>
+      <a class="btn" href="https://mairiedekhombole.sn/municipalite/maire-elus"
+         target="_blank">Découvrir les élus</a>
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPPEMENT -->
+<section class="projects" id="projets">
+  <div class="section-title">
+    <small>NOTRE AVENIR</small>
+    <h2>Khombole en développement</h2>
+    <p>Des priorités pour une commune plus moderne et solidaire.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🛣️</div>
+      <h3>Routes et infrastructures</h3>
+      <p>Améliorer les voies, les espaces publics et les équipements collectifs.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💻</div>
+      <h3>Transformation numérique</h3>
+      <p>Développer l'accès aux informations et faciliter les démarches des citoyens.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🤝</div>
+      <h3>Jeunesse et solidarité</h3>
+      <p>Encourager la formation, l'entrepreneuriat et la participation citoyenne.</p>
+    </div>
+  </div>
+
+  <p style="text-align:center;margin-top:30px">
+    <a class="btn" href="https://mairiedekhombole.sn/" target="_blank">
+      Consulter les actualités de la mairie
+    </a>
+  </p>
+</section>
+
+<!-- ASSISTANT -->
+<section id="assistant">
+  <div class="section-title">
+    <small>ASSISTANCE AUX CITOYENS</small>
+    <h2>🤖 Assistant virtuel de Khombole</h2>
+    <p>Posez une question et obtenez une réponse préparée.</p>
+  </div>
+
+  <div class="chat">
+    <h3>Bonjour ! Comment puis-je vous aider ?</h3>
+    <input id="question" placeholder="Exemple : Qui est le maire ?">
+
+    <button class="btn" onclick="repondre()">Envoyer</button>
+    <button class="btn" onclick="ecouter()">🎤 Parler</button>
+    <button class="btn" onclick="repeter()">🔊 Répéter</button>
+
+    <div id="answer">
+      Je suis prêt à répondre à vos questions.
+    </div>
+
+    <p>
+      <button onclick="questionRapide('Qui est le maire ?')">Le maire</button>
+      <button onclick="questionRapide('Où se trouve Khombole ?')">Localisation</button>
+      <button onclick="questionRapide('Quels sont les services ?')">Services</button>
+      <button onclick="questionRapide('Quels sont les horaires ?')">Horaires</button>
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="green-section" id="contact">
+  <div class="section-title">
+    <small>RESTONS EN CONTACT</small>
+    <h2>Contacter la mairie</h2>
+    <p>Pour les informations administratives, adressez-vous aux services municipaux.</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="card contact-info">
+      <h3>📍 Adresse</h3>
+      <p>Quartier Escale, Khombole, Sénégal</p>
+
+      <h3>📞 Téléphone</h3>
+      <p><a href="tel:+221771006453">+221 77 100 64 53</a></p>
+
+      <h3>✉️ Email</h3>
+      <p><a href="mailto:contact@mairiedekhombole.sn">
+        contact@mairiedekhombole.sn
+      </a></p>
+
+      <h3>🕒 Horaires indiqués par la mairie</h3>
+      <p>Du lundi au vendredi : 8h00 à 16h30.<br>
+      Samedi et dimanche : fermé.</p>
+
+      <a class="btn" href="https://mairiedekhombole.sn/contact" target="_blank">
+        Page de contact officielle
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>🌍 Khombole, Sénégal</h3>
+      <p>Retrouvez les informations de la commune et les services municipaux.</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Khombole+Senegal"
+         target="_blank">Voir sur Google Maps</a>
+      <p style="margin-top:20px">
+        Pour les informations officielles et actualisées :
+      </p>
+      <a href="https://mairiedekhombole.sn/" target="_blank">
+        mairiedekhombole.sn
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>KHOMBOLE ✦</h2>
+  <p>Notre commune, notre avenir.</p>
+  <p>Région de Thiès — Sénégal</p>
+  <p>
+    <a href="#accueil">Accueil</a> |
+    <a href="#services">Services</a> |
+    <a href="#contact">Contact</a>
+  </p>
+  <small>
+    Maquette de présentation citoyenne — à faire valider par la mairie.
+    Les informations administratives doivent être confirmées auprès des services compétents.
+  </small>
+</footer>
 
 <script>
-let derniereReponse="";
+let derniereReponse = "";
 
-function questionRapide(q){
-document.getElementById("question").value=q;
-repondre();
-}
-
-function repondre(){
-let q=document.getElementById("question").value.toLowerCase();
-let r="Je n'ai pas encore cette information. Veuillez contacter directement la mairie de Khombole.";
-
-if(q.includes("bonjour") || q.includes("salut")){
-r="Bonjour et bienvenue ! Je suis votre assistant virtuel de la Mairie de Khombole.";
-}
-else if(q.includes("horaire") || q.includes("heure")){
-r="Pour connaître les horaires exacts des services, veuillez contacter la mairie de Khombole.";
-}
-else if(q.includes("naissance")){
-r="Pour une déclaration de naissance, renseignez-vous auprès du service d'état civil de la mairie afin de connaître les pièces nécessaires.";
-}
-else if(q.includes("mariage")){
-r="Pour préparer un mariage civil, adressez-vous au service d'état civil de la mairie.";
-}
-else if(q.includes("décès") || q.includes("deces")){
-r="Pour une déclaration de décès, veuillez vous adresser au service d'état civil de la mairie.";
-}
-else if(q.includes("adresse") || q.includes("où se trouve")){
-r="La mairie de Khombole se trouve dans la commune de Khombole. Contactez ses services pour obtenir des indications précises.";
-}
-else if(q.includes("maire")){
-r="Pour connaître les informations concernant le maire, veuillez consulter les services officiels de la mairie.";
-}
-else if(q.includes("merci")){
-r="Avec plaisir ! La Mairie de Khombole vous souhaite une excellente journée.";
+function questionRapide(q) {
+  document.getElementById("question").value = q;
+  repondre();
 }
 
-derniereReponse=r;
-document.getElementById("reponse").innerText=r;
-parler();
+function repondre() {
+  let q = document.getElementById("question").value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  let r = "Je ne dispose pas encore de cette information. Contactez la mairie pour obtenir une réponse officielle.";
+
+  if (q.includes("bonjour") || q.includes("salut")) {
+    r = "Bonjour et bienvenue à Khombole ! Je suis votre assistant virtuel.";
+  } else if (q.includes("maire")) {
+    r = "Le maire de la commune de Khombole est Monsieur Magueye Boye.";
+  } else if (q.includes("situe") || q.includes("localisation") || q.includes("ou se trouve")) {
+    r = "Khombole se trouve dans le département de Thiès, région de Thiès, au Sénégal.";
+  } else if (q.includes("region") || q.includes("thies")) {
+    r = "Khombole est une commune de la région de Thiès, au Sénégal.";
+  } else if (q.includes("population") || q.includes("habitants")) {
+    r = "Selon le recensement RGPH 2023, Khombole compte 20 321 habitants.";
+  } else if (q.includes("service") || q.includes("etat civil")) {
+    r = "La mairie propose notamment des informations sur l'état civil, le foncier et l'urbanisme. Consultez le site officiel pour les démarches.";
+  } else if (q.includes("naissance")) {
+    r = "Pour un acte de naissance, adressez-vous au service de l'état civil de la mairie afin de connaître les pièces à fournir.";
+  } else if (q.includes("mariage")) {
+    r = "Pour préparer un mariage civil, contactez le service de l'état civil de la mairie.";
+  } else if (q.includes("deces")) {
+    r = "Pour une déclaration de décès, adressez-vous au service de l'état civil de la mairie.";
+  } else if (q.includes("horaire") || q.includes("heure")) {
+    r = "Les horaires publiés par la mairie sont du lundi au vendredi, de 8 heures à 16 heures 30. Vérifiez avant de vous déplacer.";
+  } else if (q.includes("telephone") || q.includes("numero") || q.includes("contact")) {
+    r = "Vous pouvez contacter la mairie au +221 77 100 64 53.";
+  } else if (q.includes("adresse")) {
+    r = "La mairie se trouve au quartier Escale, à Khombole, au Sénégal.";
+  } else if (q.includes("merci")) {
+    r = "Avec plaisir ! Bonne journée et bienvenue à Khombole.";
+  }
+
+  derniereReponse = r;
+  document.getElementById("answer").innerText = r;
+  repeter();
 }
 
-function parler(){
-if(!derniereReponse)return;
-let voix=new SpeechSynthesisUtterance(derniereReponse);
-voix.lang="fr-FR";
-speechSynthesis.cancel();
-speechSynthesis.speak(voix);
+function repeter() {
+  if (!derniereReponse) return;
+  if (!("speechSynthesis" in window)) {
+    alert("La lecture vocale n'est pas disponible dans ce navigateur.");
+    return;
+  }
+  let voix = new SpeechSynthesisUtterance(derniereReponse);
+  voix.lang = "fr-FR";
+  speechSynthesis.cancel();
+  speechSynthesis.speak(voix);
 }
 
-function ecouter(){
-let Reconnaissance=window.SpeechRecognition || window.webkitSpeechRecognition;
-if(!Reconnaissance){
-alert("La reconnaissance vocale n'est pas disponible dans ce navigateur. Essayez Chrome.");
-return;
-}
-let micro=new Reconnaissance();
-micro.lang="fr-FR";
-micro.onresult=function(event){
-document.getElementById("question").value=event.results[0][0].transcript;
-repondre();
-};
-micro.onerror=function(){
-alert("Le microphone n'a pas fonctionné. Vérifiez son autorisation.");
-};
-micro.start();
+function ecouter() {
+  const Reconnaissance =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!Reconnaissance) {
+    alert("La reconnaissance vocale n'est pas disponible. Essayez Google Chrome.");
+    return;
+  }
+
+  let micro = new Reconnaissance();
+  micro.lang = "fr-FR";
+
+  micro.onresult = function(event) {
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
+    repondre();
+  };
+
+  micro.onerror = function() {
+    alert("Le microphone n'a pas fonctionné. Vérifiez son autorisation.");
+  };
+
+  micro.start();
 }
 </script>
+
 </body>
 </html>
